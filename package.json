@@ -1,0 +1,27 @@
+{
+  "name": "multiscreen-grid",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist", "public/popup.html"],
+  "exports": {
+    ".": {"types": "./dist/core/index.d.ts", "import": "./dist/core/index.js"},
+    "./core": {"types": "./dist/core/index.d.ts", "import": "./dist/core/index.js"},
+    "./react": {"types": "./dist/react/index.d.ts", "import": "./dist/react/index.js"},
+    "./popup.html": "./public/popup.html"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --environment jsdom --globals",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {"react": ">=18", "react-dom": ">=18"},
+  "peerDependenciesMeta": {"react": {"optional": true}, "react-dom": {"optional": true}},
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6", "@testing-library/react": "^16",
+    "@types/react": "^19", "@types/react-dom": "^19", "@types/node": "^24",
+    "fast-check": "^4", "jsdom": "^27", "react": "^19", "react-dom": "^19",
+    "typescript": "~5.9.3", "vitest": "^4"
+  }
+}
